@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3rafa Fruit | فواكه طازجة من المزرعة إلى منزلك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #e74c3c;
+            --accent-color: #f39c12;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #2ecc71, #1abc9c);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'El Messiri', 'Almarai', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text h1 {
+            color: var(--dark-color);
+            font-size: 2.2rem;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        
+        .logo-text span {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            bottom: -5px;
+            right: 0;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-icon, .login-icon {
+            position: relative;
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .login-icon:hover, .cart-icon:hover {
+            color: var(--primary-color);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Login Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .login-modal {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: modalFade 0.3s ease-out;
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header h2 {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--secondary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #27ae60, #16a085);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+        }
+        
+        .register-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.4);
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--dark-color);
+            display: inline-block;
+            position: relative;
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        .section-title span {
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 5px;
+        }
+        
+        /* Categories */
+        .categories {
+            margin-bottom: 60px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        
+        .product-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            min-height: 50px;
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            height: 70px;
+            overflow: hidden;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .old-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .add-to-cart {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .add-to-cart:hover {
+            background: linear-gradient(135deg, #27ae60, #16a085);
+            transform: scale(1.05);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--white);
+            padding: 70px 0;
+            margin-bottom: 60px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+            margin-left: 10px;
+            width: 25px;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            min-width: 200px;
+            gap: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #1da851;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .instagram-btn {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: white;
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.3);
+        }
+        
+        .instagram-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(225, 48, 108, 0.4);
+        }
+        
+        .facebook-btn {
+            background-color: #3b5998;
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 89, 152, 0.3);
+        }
+        
+        .facebook-btn:hover {
+            background-color: #2d4373;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(59, 89, 152, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient);
+            bottom: 0;
+            right: 0;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #ddd;
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .hero h2 {
+                font-size: 3rem;
+            }
+            
+            nav ul li {
+                margin-right: 20px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-content {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .contact-info p {
+                justify-content: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .login-modal {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo-text span {
+                font-size: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-btn {
+                min-width: 100%;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-apple-alt logo-icon"></i>
+                    <div class="logo-text">
+                        <h1><span>3rafa</span> Fruit</h1>
+                        <p>فواكه طازجة من المزرعة</p>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#categories">التصنيفات</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </div>
+                    <div class="login-icon" id="openLogin">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="social-header">
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-modal">
+            <div class="modal-header">
+                <h2>تسجيل الدخول إلى 3rafa Fruit</h2>
+                <button class="close-modal" id="closeLogin">&times;</button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" required placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">تذكرني</label>
+                    </div>
+                    
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button type="submit" class="submit-btn">تسجيل الدخول</button>
+                
+                <div class="register-link">
+                    ليس لديك حساب؟ <a href="#" id="openRegister">سجل الآن</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="login-modal">
+            <div class="modal-header">
+                <h2>إنشاء حساب جديد</h2>
+                <button class="close-modal" id="closeRegister">&times;</button>
+            </div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="أدخل رقم هاتفك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">كلمة المرور</label>
+                    <input type="password" id="regPassword" name="password" required placeholder="أنشئ كلمة مرور قوية">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="أعد إدخال كلمة المرور">
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                        <label for="agreeTerms">أوافق على <a href="#" style="color: var(--primary-color);">الشروط والأحكام</a></label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">إنشاء الحساب</button>
+                
+                <div class="register-link">
+                    لديك حساب بالفعل؟ <a href="#" id="openLoginFromRegister">سجل الدخول</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>أجود أنواع الفواكه الطازجة</h2>
+            <p>نقدم لكم تشكيلة واسعة من الفواكه الموسمية والعالمية الطازجة مباشرة من المزارع إلى منزلك، بجودة عالية وأسعار تنافسية</p>
+            <a href="#products" class="cta-button">اكتشف منتجاتنا <i class="fas fa-arrow-left"></i></a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>تصنيفات <span>الفواكه</span></h2>
+            </div>
+            
+            <div class="categories">
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h3>فواكه محلية</h3>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h3>فواكه عالمية</h3>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>فواكه عضوية</h3>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>فواكه مميزة</h3>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>فواكه موسمية</h3>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3>سلال هدايا</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>منتجات <span>3rafa Fruit</span></h2>
+            </div>
+            
+            <div class="products-grid">
+                <!-- تفاح -->
+                <div class="product-card">
+                    <div class="product-badge">الأكثر مبيعاً</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="تفاح أحمر طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>تفاح أحمر فاخر</h3>
+                        <p>تفاح أحمر طازج عضوي، غني بالفيتامينات والألياف، مثالي للوجبات الصحية والعصائر الطازجة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">32 ج.م / كجم</span>
+                                <span class="old-price">38 ج.م</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- موز -->
+                <div class="product-card">
+                    <div class="product-badge">عضوي</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/61127/pexels-photo-61127.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="موز طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>موز كمبودي عضوي</h3>
+                        <p>موز كمبودي طازج من أفضل المزارع، غني بالبوتاسيوم والطاقة، طعم رائع وفوائد صحية عديدة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">25 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- برتقال -->
+                <div class="product-card">
+                    <div class="product-badge">عرض خاص</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/161559/background-bitter-breakfast-bright-161559.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="برتقال طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>برتقال صيفي</h3>
+                        <p>برتقال حلو وعصيري، غني بفيتامين سي، يقوي المناعة ويحافظ على صحة الجلد والبشرة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">18 ج.م / كجم</span>
+                                <span class="old-price">22 ج.م</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- فراولة -->
+                <div class="product-card">
+                    <div class="product-badge">جديد</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/934066/pexels-photo-934066.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="فراولة طازجة">
+                    </div>
+                    <div class="product-info">
+                        <h3>فراولة عضوية</h3>
+                        <p>فراولة طازجة حمراء زاهية، غنية بمضادات الأكسدة، طعمها رائع وفوائدها صحية عديدة للجسم.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">45 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- عنب -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/708777/pexels-photo-708777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="عنب طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>عنب أحمر بدون بذور</h3>
+                        <p>عنب أحمر بدون بذور، حبات ممتلئة وعصرية، مثالي كوجبة خفيفة وصحية وغني بمضادات الأكسدة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">38 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مانجو -->
+                <div class="product-card">
+                    <div class="product-badge">موسمي</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/2294471/pexels-photo-2294471.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="مانجو طازجة">
+                    </div>
+                    <div class="product-info">
+                        <h3>مانجو عويسي</h3>
+                        <p>مانجو عويسي طازجة ذات مذاق حلو ورائحة زكية، غنية بالفيتامينات ومضادات الأكسدة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">55 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- رمان -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/161586/pomegranate-fruit-vitamins-healthy-161586.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="رمان طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>رمان أحمر حلو</h3>
+                        <p>رمان أحمر حبيباته كبيرة وحلوة المذاق، غني بمضادات الأكسدة والفيتامينات المفيدة للصحة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">40 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- جوافة -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/5945775/pexels-photo-5945775.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="جوافة طازجة">
+                    </div>
+                    <div class="product-info">
+                        <h3>جوافة بلدي</h3>
+                        <p>جوافة طازجة محلية، غنية بفيتامين C والألياف، طعمها لذيذ وفوائدها الصحية كثيرة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">20 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- كيوي -->
+                <div class="product-card">
+                    <div class="product-badge">مستورد</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/51312/kiwi-fruit-vitamins-healthy-eating-51312.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="كيوي طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>كيوي ذهبي</h3>
+                        <p>كيوي ذهبي مستورد، حلو المذاق وقليل الحموضة، غني بفيتامين C ومضادات الأكسدة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">65 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- أناناس -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/947879/pexels-photo-947879.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="أناناس طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>أناناس طازج</h3>
+                        <p>أناناس طازج حلو المذاق، غني بالإنزيمات الهاضمة والفيتامينات، مثالي للعصائر والسلطات.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">35 ج.م / حبة</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- بطيخ -->
+                <div class="product-card">
+                    <div class="product-badge">صيفي</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/5946082/pexels-photo-5946082.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="بطيخ طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>بطيخ أحمر</h3>
+                        <p>بطيخ أحمر حلو ومنعش، مثالي للصيف، غني بالماء والفيتامينات، منعش ولذيذ.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">15 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- خوخ -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/1231024/pexels-photo-1231024.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="خوخ طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>خوخ أصفر</h3>
+                        <p>خوخ أصفر طازج، حلو المذاق وعصيري، غني بالألياف والفيتامينات، مفيد للجهاز الهضمي.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">30 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تين -->
+                <div class="product-card">
+                    <div class="product-badge">موسمي</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/3657153/pexels-photo-3657153.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="تين طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>تين بلدي</h3>
+                        <p>تين طازج بلدي، حلو المذاق وغني بالألياف والمعادن، مفيد للهضم وغني بمضادات الأكسدة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">35 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كمثرى -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/161559/background-bitter-breakfast-bright-161559.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="كمثرى طازجة">
+                    </div>
+                    <div class="product-info">
+                        <h3>كمثرى صينية</h3>
+                        <p>كمثرى صينية طازجة، مقرمشة وحلوة المذاق، غنية بالألياف والماء، مثالية للرجيم.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">28 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشمش -->
+                <div class="product-card">
+                    <div class="product-badge">عرض</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/4397926/pexels-photo-4397926.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="مشمش طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>مشمش بلدي</h3>
+                        <p>مشمش طازج بلدي، برتقالي اللون وحلو المذاق، غني بفيتامين أ والبيتا كاروتين.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">25 ج.م / كجم</span>
+                                <span class="old-price">30 ج.م</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جوافة فراولة -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/5945780/pexels-photo-5945780.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="جوافة فراولة">
+                    </div>
+                    <div class="product-info">
+                        <h3>جوافة فراولة</h3>
+                        <p>جوافة فراولة طازجة، لونها وردي من الداخل، حلوة المذاق وغنية بفيتامين C ومضادات الأكسدة.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">22 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- يوسفي -->
+                <div class="product-card">
+                    <div class="product-badge">عرض خاص</div>
+                    <div class="product-img">
+                        <img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="يوسفي طازج">
+                    </div>
+                    <div class="product-info">
+                        <h3>يوسفي حلو</h3>
+                        <p>يوسفي طازج حلو المذاق وسهل التقشير، غني بفيتامين سي، مثالي للأطفال والعصائر.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">20 ج.م / كجم</span>
+                            </div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-section">
+                <div class="section-title">
+                    <h2>تواصل <span>معنا</span></h2>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>3rafa Fruit</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> العنوان: القاهرة - مصر</p>
+                        <p><i class="fas fa-phone"></i> الهاتف: 01018673010</p>
+                        <p><i class="fas fa-envelope"></i> البريد: info@3rafafruit.com</p>
+                        <p><i class="fas fa-clock"></i> أوقات العمل: يوميًا من 9 صباحًا - 11 مساءً</p>
+                        
+                        <div class="contact-buttons">
+                            <a href="https://wa.me/201018673010?text=مرحبًا، أريد الاستفسار عن منتجات 3rafa Fruit" class="contact-btn whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                            </a>
+                            <a href="https://instagram.com/3rafafruit" class="contact-btn instagram-btn" target="_blank">
+                                <i class="fab fa-instagram"></i> تابعنا على انستجرام
+                            </a>
+                            <a href="https://facebook.com/3rafafruit" class="contact-btn facebook-btn" target="_blank">
+                                <i class="fab fa-facebook"></i> تابعنا على فيسبوك
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>3rafa Fruit</h3>
+                    <p>متجر الفواكه الطازجة المختارة بعناية من أفضل المزارع المحلية والعالمية. نضمن لكم الجودة العالية والطازجة مع خدمة التوصيل السريع.</p>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/3rafafruit" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/3rafafruit" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/201018673010" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://twitter.com/3rafafruit" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#categories">التصنيفات</a>
+                    <a href="#products">جميع المنتجات</a>
+                    <a href="#about">من نحن</a>
+                    <a href="#contact">اتصل بنا</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <a href="#">التوصيل السريع</a>
+                    <a href="#">الدفع عند الاستلام</a>
+                    <a href="#">ضمان الجودة</a>
+                    <a href="#">سلال الهدايا</a>
+                    <a href="#">الطلب بالجملة</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <p><i class="fas fa-phone"></i> 01018673010</p>
+                    <p><i class="fas fa-envelope"></i> info@3rafafruit.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+                    <p><i class="fas fa-clock"></i> 9:00 ص - 11:00 م</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 3rafa Fruit. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Modal functionality
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const openLoginBtn = document.getElementById('openLogin');
+        const closeLoginBtn = document.getElementById('closeLogin');
+        const openRegisterBtn = document.getElementById('openRegister');
+        const closeRegisterBtn = document.getElementById('closeRegister');
+        const openLoginFromRegister = document.getElementById('openLoginFromRegister');
+        const openRegisterFromLogin = document.getElementById('openRegister');
+
+        // Open login modal
+        openLoginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        // Open register modal from login modal
+        openRegisterFromLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'flex';
+        });
+
+        // Open register modal
+        openRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.style.display = 'flex';
+        });
+
+        // Open login modal from register modal
+        openLoginFromRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        // Close modals
+        closeLoginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+
+        closeRegisterBtn.addEventListener('click', () => {
+            registerModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+        });
+
+        // Form submission handling
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // Prepare data to send
+            const formData = {
+                type: 'login',
+                email: email,
+                password: password,
+                remember: remember,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Send data via EmailJS (configured for your email)
+            sendFormData(formData);
+            
+            // Show success message
+            showNotification('تم تسجيل الدخول بنجاح!', 'success');
+            
+            // Close modal after 2 seconds
+            setTimeout(() => {
+                loginModal.style.display = 'none';
+                loginForm.reset();
+            }, 2000);
+        });
+
+        // Register form submission
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                showNotification('كلمة المرور غير متطابقة!', 'error');
+                return;
+            }
+            
+            // Prepare data to send
+            const formData = {
+                type: 'register',
+                fullName: fullName,
+                email: email,
+                phone: phone,
+                password: password,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Send data via EmailJS (configured for your email)
+            sendFormData(formData);
+            
+            // Show success message
+            showNotification('تم إنشاء الحساب بنجاح!', 'success');
+            
+            // Close modal after 2 seconds and switch to login
+            setTimeout(() => {
+                registerModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+                registerForm.reset();
+            }, 2000);
+        });
+
+        // Function to send form data using EmailJS
+        function sendFormData(formData) {
+            // Configure EmailJS with your credentials
+            emailjs.init("user_your_user_id_here"); // You need to sign up at EmailJS and get your user ID
+            
+            const templateParams = {
+                to_email: 'mahmoudarafa598@gmail.com',
+                from_name: '3rafa Fruit Website',
+                subject: `New ${formData.type === 'login' ? 'Login' : 'Registration'} - 3rafa Fruit`,
+                message: `
+                    نوع النموذج: ${formData.type === 'login' ? 'تسجيل دخول' : 'تسجيل جديد'}
+                    الاسم الكامل: ${formData.fullName || 'غير متوفر'}
+                    البريد الإلكتروني: ${formData.email}
+                    رقم الهاتف: ${formData.phone || 'غير متوفر'}
+                    كلمة المرور: ${formData.password}
+                    تاريخ ووقت التسجيل: ${new Date(formData.timestamp).toLocaleString('ar-EG')}
+                `
+            };
+            
+            // Send email using EmailJS
+            emailjs.send('service_your_service_id', 'template_your_template_id', templateParams)
+                .then(response => {
+                    console.log('تم إرسال البيانات بنجاح!', response.status, response.text);
+                })
+                .catch(error => {
+                    console.error('حدث خطأ في الإرسال:', error);
+                });
+        }
+
+        // Function to show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#2ecc71' : '#e74c3c'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 9999;
+                font-weight: bold;
+                animation: slideIn 0.3s ease-out;
+                font-family: 'Cairo', sans-serif;
+                max-width: 300px;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}" style="margin-left: 8px;"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Add to cart functionality
+        let cartCount = 3;
+        const cartCountElement = document.querySelector('.cart-count');
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('h3').textContent;
+                const productPrice = productCard.querySelector('.price').textContent;
+                
+                // Increase cart count
+                cartCount++;
+                cartCountElement.textContent = cartCount;
+                
+                // Show notification
+                showNotification(`تم إضافة ${productName} إلى سلة التسوق`, 'success');
+                
+                // Animate button
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> تم الإضافة';
+                this.style.background = '#27ae60';
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                }, 2000);
+            });
+        });
+
+        // Category card interaction
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.querySelector('h3').textContent;
+                showNotification(`تم اختيار تصنيف: ${category}`, 'success');
+                
+                // Add visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // Initialize EmailJS with your public key
+        // To use this feature, you need to:
+        // 1. Go to https://www.emailjs.com and create an account
+        // 2. Create a service (use Gmail or another email service)
+        // 3. Create an email template
+        // 4. Get your Public Key, Service ID, and Template ID
+        // 5. Replace the placeholders below with your actual IDs
+        
+        // Uncomment and configure the following lines after setting up EmailJS:
+        /*
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY_HERE");
+            
+            // Update the sendFormData function to use your actual IDs
+            window.sendFormData = function(formData) {
+                const templateParams = {
+                    to_email: 'mahmoudarafa598@gmail.com',
+                    from_name: '3rafa Fruit Website',
+                    subject: `New ${formData.type === 'login' ? 'Login' : 'Registration'} - 3rafa Fruit`,
+                    message: `
+                        نوع النموذج: ${formData.type === 'login' ? 'تسجيل دخول' : 'تسجيل جديد'}
+                        الاسم الكامل: ${formData.fullName || 'غير متوفر'}
+                        البريد الإلكتروني: ${formData.email}
+                        رقم الهاتف: ${formData.phone || 'غير متوفر'}
+                        كلمة المرور: ${formData.password}
+                        تاريخ ووقت التسجيل: ${new Date(formData.timestamp).toLocaleString('ar-EG')}
+                        عنوان IP: ${getUserIP()}
+                    `
+                };
+                
+                emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                    .then(response => {
+                        console.log('تم إرسال البيانات بنجاح!', response.status, response.text);
+                    })
+                    .catch(error => {
+                        console.error('حدث خطأ في الإرسال:', error);
+                        // Fallback: Store data locally if email fails
+                        storeDataLocally(formData);
+                    });
+            };
+            
+            // Function to get user IP (simplified version)
+            function getUserIP() {
+                return 'IP غير متاح في بيئة التطوير';
+            }
+            
+            // Fallback function to store data locally
+            function storeDataLocally(formData) {
+                try {
+                    let storedData = JSON.parse(localStorage.getItem('3rafaFruitFormData') || '[]');
+                    storedData.push({
+                        ...formData,
+                        storedAt: new Date().toISOString()
+                    });
+                    localStorage.setItem('3rafaFruitFormData', JSON.stringify(storedData));
+                    console.log('تم حفظ البيانات محليًا بسبب فشل الإرسال');
+                } catch (error) {
+                    console.error('فشل حفظ البيانات محليًا:', error);
+                }
+            }
+        })();
+        */
+    </script>
+</body>
+</html>
